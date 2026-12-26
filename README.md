@@ -1,86 +1,132 @@
-# PatPat Edit
+<p align="center"><img src="docs/logo.svg" width="340" alt="PatPat Edit — Kara Production"></p>
 
-**Kara Production · Windows desktop video editor · v0.1.0-alpha**
+<p align="center">
+  <strong>AI video editing skill for Codex and Claude Code</strong><br>
+  <strong>Codex ve Claude Code için doğal dille video düzenleme</strong>
+</p>
 
-![Electron](https://img.shields.io/badge/Electron-desktop-47848f?logo=electron)
-![React](https://img.shields.io/badge/React-interface-61dafb?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-frontend-3178c6?logo=typescript)
-![Python](https://img.shields.io/badge/Python-engine-3776ab?logo=python)
-![FFmpeg](https://img.shields.io/badge/FFmpeg-rendering-007808?logo=ffmpeg)
-![MIT](https://img.shields.io/badge/License-MIT-8257E8)
+<p align="center">
+  <img alt="Python 3.10–3.13" src="https://img.shields.io/badge/Python-3.10%E2%80%933.13-3776AB">
+  <img alt="FFmpeg" src="https://img.shields.io/badge/FFmpeg-%2B%20FFprobe-007808">
+  <img alt="Faster-Whisper" src="https://img.shields.io/badge/Faster--Whisper-local%20ASR-157D78">
+  <img alt="MIT" src="https://img.shields.io/badge/license-MIT-5C5C5C">
+</p>
 
-[Türkçe](#türkçe) · [English](#english) · [Windows installer](https://github.com/atalyy/patpat-edit/releases/tag/v0.1.0-alpha)
+Give your agent a local video path and an edit request in English or Turkish. PatPat Edit
+probes the source, writes a JSON edit decision list (EDL), renders it, and verifies the result
+with FFprobe and a contact sheet. It saves the finished file in `edit/` next to the original.
 
-![PatPat Edit with the vertical preview, caption and waveform tracks, and a pending AI plan](docs/screenshots/editor.png)
+Videonun yerel yolunu ve ne istediğini Türkçe ya da İngilizce yaz. PatPat Edit kaynağı analiz
+eder, JSON düzenleme planı hazırlar, çıktı zamanına göre altyazıları senkronlar ve sonucu
+FFprobe ile kontrol eder. Kaynak dosya korunur. Çıktı videonun yanındaki `edit/` klasöründedir.
 
-## Türkçe
+<p align="center"><img src="docs/demo.gif" width="840" alt="Before/after demo of silence removal, vertical reframing and Turkish subtitles on synthetic video"></p>
 
-PatPat Edit, Türkçe ve İngilizce komutlarla yerel video düzenleme için geliştirilmiş bir Windows uygulamasıdır. V0.1’de klipleri kesebilir, bölebilir, birleştirebilir, sessiz aralıkları temizleyebilir, konuşmayı altyazıya dönüştürebilir ve filigransız MP4 dışa aktarabilirsin.
+*Before / After · Önce / Sonra.* The demo uses synthetic footage and a diagnostic tone
+with a silent gap. Turkish caption timings are authored for the demo. Rebuild with
+`bash docs/make_demo.sh` using Bash on Linux, macOS or Git for Windows.
 
-### Kurulum ve kullanım
+## Features / Özellikler
 
-1. [Releases](https://github.com/atalyy/patpat-edit/releases) sayfasından Windows x64 kurulum dosyasını indir ve çalıştır. Kurulum masaüstü ve Başlat menüsü kısayolları oluşturur. Alpha kurulum paketi imzasızdır.
-2. **Ayarlar** bölümünde Python, FFmpeg ve FFprobe durumunu kontrol et. Eksikse **Temel araçları kur** seçeneğini kullan. Otomatik altyazı için **Altyazı motorunu ve modeli kur** seçeneğini çalıştır. İlk kurulumda WinGet, PyPI ve model deposuna internet erişimi gerekir.
-3. Bir video içe aktar veya dosyayı pencereye bırak. Zaman cetvelinden imleci konumlandır, makasla böl veya klip aralığını saniye cinsinden ayarla. Klipleri sürükleyerek yeniden sırala. Video, kaynak ses ve altyazı ayrı satırlarda görünür.
-4. PatPat AI’a **“İlk 5 saniyeyi sil”**, **“Videoyu 30 saniyeye indir”**, **“Sessizlikleri temizle ve dikey formata dönüştür”** veya **“Türkçe altyazı ekle”** yaz. Önerilen planı ve süre değişimini incele, sonra uygula. İşlemi geri alabilir veya yeniden uygulayabilirsin.
-5. **Altyazı** panelinde tanınan kelimeleri düzelt ve SRT veya VTT kaydet. **Önizleme** panelindeki film simgesi, kadraj ve gömülü altyazılarla düşük çözünürlüklü bir MP4 üretir. **Dışa aktar** penceresinde profil, kadraj, çözünürlük, kare hızı ve kaliteyi seç.
-6. **Ctrl+S** ile projeyi `.patpat` olarak kaydet. Son otomatik kayıt **Son çalışmayı kurtar** üzerinden açılır. Proje dosyası yerel medyanın konumunu kaydeder. Medyayı aynı konumda tut.
+| English | Türkçe |
+| --- | --- |
+| Trim, crop, merge, transitions and transcript-guided filler removal | Kesme, kırpma, birleştirme, geçiş ve transkripte göre dolgu sözcüklerini temizleme |
+| Silence detection, word-timed TikTok and karaoke captions | Sessizlik tespiti, kelime zamanlı TikTok ve karaoke altyazıları |
+| 9:16, 16:9, 1:1 and 4:5, zoom, text and logo overlays | 9:16, 16:9, 1:1 ve 4:5, yakınlaştırma, metin ve logo |
+| Background audio mixing, ducking, loudness normalization and speed changes | Arka plan sesi, konuşmada kısma, ses normalizasyonu ve hız ayarı |
+| FFmpeg recipes for color, stabilization, GIFs and thumbnails | Renk, stabilizasyon, GIF ve kapak görseli için FFmpeg tarifleri |
+| Optional Remotion workflow for animated titles and transparent overlays | Animasyonlu başlık ve şeffaf katmanlar için isteğe bağlı Remotion akışı |
 
-## English
+## Installation / Kurulum
 
-PatPat Edit is a Windows desktop editor for local video workflows guided by Turkish or English commands. V0.1 supports trimming, splitting, reordering, silence removal, speech captions and watermark-free MP4 export.
+Requires Git, Python 3.10–3.13 with venv (3.12 recommended), and FFmpeg with FFprobe, libx264,
+libass and drawtext. The scripts check the tools and create an isolated Python environment.
+On Windows, the PowerShell installer uses WinGet if FFmpeg or FFprobe is missing. On Linux
+and macOS, the Bash installer uses an available supported package manager (APT, DNF or
+Homebrew). If your FFmpeg build lacks the required filters, install a full build.
 
-### Install and use
+Altyazı ve konuşmaya göre düzenleme için Faster-Whisper otomatik kurulur. İlk konuşma analizi,
+seçilen modelin indirilmesi için internet kullanır. `-SkipWhisper` (PowerShell) veya
+`--skip-whisper` (Bash) yalnızca ses tanıma gerektirmeyen işler için kurulumu hızlandırır.
 
-1. Download the Windows x64 installer from [Releases](https://github.com/atalyy/patpat-edit/releases). Setup creates Start menu and desktop shortcuts. This alpha installer is unsigned.
-2. Open **Settings** to check Python, FFmpeg and FFprobe. Use **Install core tools** for missing components. For automatic captions, select **Install caption engine and model**. Initial setup requires internet access to WinGet, PyPI and the model repository.
-3. Import or drop a video. Use the ruler to set the playhead. Split with the scissors or set the clip’s in/out points in seconds. Drag clips to reorder them. Video, source audio and captions appear on separate rows.
-4. Try **“Delete the first 5 seconds”**, **“Trim the video to 30 seconds”**, **“Remove silence and convert to vertical”**, or **“Add English captions”**. Review the edit plan and duration, then apply. Undo and redo use the top toolbar.
-5. Correct recognized words under **Captions** and save SRT or VTT. The film button in **Preview** renders a reduced-size MP4 with the actual frame and burned captions. **Export** includes social presets, framing, resolution, frame rate and quality.
-6. Save a `.patpat` project with **Ctrl+S**. **Recover last session** opens the latest autosave. The project refers to the original files on disk, so keep the source files at their recorded locations.
+### Codex
 
-<details>
-<summary>Home and export screenshots / Ana ekran ve dışa aktarma görüntüleri</summary>
+**Windows PowerShell**
 
-![Home screen](docs/screenshots/home.png)
+```powershell
+git clone https://github.com/atalyy/patpat-edit.git
+cd patpat-edit
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Target Codex
+```
 
-![MP4 export settings](docs/screenshots/export.png)
+**Linux / macOS**
 
-</details>
+```bash
+git clone https://github.com/atalyy/patpat-edit.git
+cd patpat-edit
+bash install.sh --target codex
+```
 
-## Development / Geliştirme
+The skill installs in `~/.agents/skills/patpat-edit`. In a new session, select
+`$patpat-edit` or describe a video edit. [Codex skill documentation](https://developers.openai.com/codex/skills)
 
-Prerequisites / Gereksinimler
+### Claude Code
 
-- Windows 10/11 x64, Node.js 22 or later, Git, and Python 3.12 for the optional captions environment.
-- FFmpeg and FFprobe on PATH or installed via WinGet package `Gyan.FFmpeg`. The FFmpeg build must include `libx264`, the `subtitles`/libass filter and the `scale` filter’s `reset_sar` option. FFmpeg 9.1 was used for validation.
-- Faster-Whisper 1.2.1 and its multilingual `tiny` model are installed separately by the caption setup button.
+**Windows PowerShell**
 
-~~~powershell
-npm ci
-node node_modules/electron/install.js
-npm run build
-npm start
-npm run dist
-~~~
+```powershell
+git clone https://github.com/atalyy/patpat-edit.git
+cd patpat-edit
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Target Claude
+```
 
-`npm run dist` builds the Windows NSIS installer in `release/`. For an offline editor session, leave the viewing and rendering tools installed and download the optional Whisper model before disconnecting.
+**Linux / macOS**
 
-~~~powershell
-.\tests\make-fixture.ps1
-# Optional with an installed Turkish Windows voice: .\tests\make-turkish.ps1
-$env:PATPAT_TEST_MODELS = Join-Path $env:APPDATA 'patpat-edit/models'
-.\.venv\Scripts\python.exe tests/test_engine.py
-node tests/test_desktop.mjs --screenshots
-~~~
+```bash
+git clone https://github.com/atalyy/patpat-edit.git
+cd patpat-edit
+bash install.sh --target claude
+```
 
-Create the optional development environment with `py -3.12 -m venv .venv` followed by `.\.venv\Scripts\python.exe -m pip install faster-whisper==1.2.1`. If the app installed captions in its private runtime, you can run the engine tests with `$env:APPDATA\patpat-edit\whisper\Scripts\python.exe` instead. Omit `PATPAT_TEST_MODELS` when testing core editing only. The fixture uses an original procedural landscape and Windows speech synthesis. The test media, local project paths and model cache are excluded from the repository.
+The skill installs in `~/.claude/skills/patpat-edit`. Open Claude Code and use
+`/patpat-edit` or describe the edit in plain language. [Claude Code skill documentation](https://code.claude.com/docs/en/skills)
 
-## Architecture / Mimari
+## Examples / Örnek komutlar
 
-- **React, TypeScript, Vite, Zustand** render the editor and keep undo/redo snapshots. Editing operations are stored as source intervals. Audio and subtitle rows follow the associated video clips.
-- **Electron** mediates file dialogs, sandboxed preload calls, local streaming, background tasks, atomic project saves and recovery. File contents remain local. The renderer receives scoped media URLs.
-- **Python, FFmpeg, FFprobe** probe sources, detect silence, render normalized clips and verify H.264/AAC output. The assistant produces typed operations. Rendering validates the timeline and constructs FFmpeg argument arrays.
-- **Faster-Whisper** runs locally on CPU. Word timings are stored in source time and projected onto the edited timeline at export.
+Give your agent the full video path, then add a request like:
 
-[Architecture and reference review](docs/ARCHITECTURE.md) · [Validation](docs/VALIDATION.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Third-party notices](docs/THIRD_PARTY.md) · [MIT license](LICENSE)
+- “Bu videodaki sessizlikleri kes, Türkçe kelime kelime altyazı ekle ve Instagram Reels formatına dönüştür.”
+- “İlk 3 saniyeyi çıkar, 4:5 yap ve en iyi kareyi kapak görseli olarak kaydet.”
+- “Merge these three clips with half-second fades. Add my music file and duck it under the voice.”
+- “Keep 0:10–0:40, speed it up to 1.25× and add karaoke captions.”
+
+For direct CLI use, run the scripts with the skill's Python interpreter and `--help`.
+See the [EDL schema](references/edit-plan.md), [caption options](references/captions.md),
+[FFmpeg recipes](references/ffmpeg-recipes.md), [platform presets](references/platforms.md)
+and [Remotion workflow](references/remotion-motion.md).
+
+## Tests / Testler
+
+Run `bash tests/run_tests.sh` with FFmpeg, FFprobe and Python 3 on PATH. On Windows use
+Git Bash. The tests create synthetic media in temporary directories, then probe
+their outputs. See [validation](docs/VALIDATION.md) for the test environment and coverage.
+
+## Attribution and license / Atıf ve lisans
+
+PatPat Edit is developed by **Kara Production** and based on
+[ZapZup Edit](https://github.com/YigitEfe-DEV/zapzup-edit) at
+[`c7a0ae7`](https://github.com/YigitEfe-DEV/zapzup-edit/tree/c7a0ae7bbdaccd1c88f34da91634c568657bfa2c).
+PatPat Edit, **ZapZup Edit temel alınarak** geliştirilmiştir. The upstream MIT text
+and copyright notice are preserved in [LICENSE](LICENSE).
+
+The upstream project credited these workflow references:
+- [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes): HTML-to-video compositions
+- [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill): ffmpeg recipe coverage
+- [remotion-dev/skills](https://github.com/remotion-dev/skills): Remotion best practices
+- [browser-use/video-use](https://github.com/browser-use/video-use): transcript-first editing, production hard rules
+- [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill): motion graphics with Remotion
+- [social-media-skills/video-editing-skill](https://github.com/social-media-skills/video-editing-skill): social video workflow
+- [Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills): shorts editing, captions, music beds
+- [tenfoldmarc/video-edit-skill](https://github.com/tenfoldmarc/video-edit-skill): reels pipeline, safe-zone checks
+- [iamaanahmad/agents-video-editing-skills](https://github.com/iamaanahmad/agents-video-editing-skills): broad tool catalog
+- [Clipwing/skills](https://github.com/Clipwing/skills): clip and effects skills

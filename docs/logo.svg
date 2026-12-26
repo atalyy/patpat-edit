@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 172" role="img" aria-labelledby="title">
+  <title id="title">PatPat Edit by Kara Production</title>
+  <rect width="600" height="172" rx="27" fill="#111b2a"/>
+  <rect x="25" y="25" width="122" height="122" rx="23" fill="#69e2bd"/>
+  <path d="M49 54h74v64H49z" fill="#132333"/>
+  <path d="M55 62h11m40 0h11M55 110h11m40 0h11" stroke="#69e2bd" stroke-width="4" stroke-linecap="round"/>
+  <path d="m76 71 24 15-24 15z" fill="#69e2bd" stroke="#69e2bd" stroke-width="3" stroke-linejoin="round"/>
+  <text x="179" y="88" fill="#f0f6fa" font-family="Arial,sans-serif" font-size="61" font-weight="bold">PatPat Edit</text>
+  <text x="182" y="125" fill="#95abc0" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">KARA PRODUCTION</text>
+</svg>

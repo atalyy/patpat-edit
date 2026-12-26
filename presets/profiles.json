@@ -1,9 +1,0 @@
-[
-  {"id":"original","label":"Original","width":0,"height":0},
-  {"id":"tiktok","label":"TikTok","width":1080,"height":1920},
-  {"id":"reels","label":"Instagram Reels","width":1080,"height":1920},
-  {"id":"shorts","label":"YouTube Shorts","width":1080,"height":1920},
-  {"id":"youtube","label":"YouTube","width":1920,"height":1080},
-  {"id":"square","label":"Instagram Post","width":1080,"height":1080},
-  {"id":"portrait","label":"Instagram Portrait","width":1080,"height":1350}
-]
