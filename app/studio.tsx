@@ -44,6 +44,7 @@ export default function Studio(){
   const [bottom,setBottom]=useState(252)
   const [waveforms,setWaveforms]=useState<Record<string,number[]>>({})
   const player=useRef<HTMLVideoElement>(null)
+  const playbackFrame=useRef<()=>void>(()=>{})
   const seekTarget=useRef(0)
   const queuePlay=useRef(false)
   const transition=useRef(false)
@@ -170,6 +171,17 @@ export default function Studio(){
     }
     setTime(current.start+Math.max(0,local-current.clip.start))
   }
+  playbackFrame.current=onTime
+  useEffect(()=>{
+    if(!playing)return
+    let frame=0
+    const sync=()=>{
+      if(player.current&&!player.current.paused)playbackFrame.current()
+      frame=requestAnimationFrame(sync)
+    }
+    frame=requestAnimationFrame(sync)
+    return()=>cancelAnimationFrame(frame)
+  },[playing])
   function toggle(){
     const video=player.current
     if(!video)return

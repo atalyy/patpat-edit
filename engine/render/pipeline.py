@@ -98,7 +98,7 @@ def render(plan, output, workspace, emit, stage_path=None):
         if captions:
             # ASS styles are generated from SRT by libass. Use a fixed workdir-relative filename.
             folder.joinpath("captions.srt").write_text(srt(captions), encoding="utf-8")
-            margin = 52 if height > width else 23
+            margin = 68 if height > width else 26
             video_filter += f",subtitles=captions.srt:force_style='FontName=Arial,FontSize=22,Outline=2,MarginV={margin}'"
         run_progress([*concat, "-map", "0:v:0", "-map", "0:a:0", "-vf", video_filter, *encoder,
                       "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(staging)], folder,
